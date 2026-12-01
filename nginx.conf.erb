@@ -1,0 +1,15 @@
+root /app/dist;
+
+<% if ENV["DESINDEXATION"] == "true" %>
+location = /robots.txt {
+  alias /app/desindexation/robots.txt;
+}
+<% end %>
+
+location = /index.html {
+  add_header Cache-Control "max-age=60, private, proxy-revalidate";
+}
+
+location / {
+  try_files $uri $uri/ /index.html =404;
+}
