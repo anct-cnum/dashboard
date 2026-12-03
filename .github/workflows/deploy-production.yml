@@ -31,11 +31,6 @@ jobs:
           path: node_modules
       - name: Build application
         run: npm run build
-      - name: Copy .htaccess
-        uses: canastro/copy-file-action@master
-        with:
-          source: .htaccess
-          target: dist/.htaccess
       - name: Create Sentry release
         uses: getsentry/action-release@v1
         env:

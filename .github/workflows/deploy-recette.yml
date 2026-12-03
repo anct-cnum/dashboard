@@ -29,18 +29,8 @@ jobs:
         with:
           key: node_modules.-${{ hashFiles('package-lock.json') }}
           path: node_modules
-      - name: Copy robots.txt
-        uses: canastro/copy-file-action@master
-        with:
-          source: desindexation/robots.txt
-          target: public/robots.txt
       - name: Build application
         run: npm run build
-      - name: Copy .htaccess
-        uses: canastro/copy-file-action@master
-        with:
-          source: .htaccess
-          target: dist/.htaccess
       - name: Create Sentry release
         uses: getsentry/action-release@v1
         env:
