@@ -90,7 +90,7 @@ function CandidatDetailsRecrutement() {
     <div className="fr-container candidatDetails">
       <Spinner loading={loading || downloading || loadingContrat} />
       <Link
-        to={location?.state?.origin}
+        to={location?.state?.origin ?? '/admin/demandes/contrats'}
         state={{ currentPage, statutContrat: location?.state?.statutContrat ?? 'toutes' }}
         className="fr-btn fr-btn--sm fr-fi-arrow-left-line fr-btn--icon-left fr-btn--tertiary">
         Retour &agrave; la liste

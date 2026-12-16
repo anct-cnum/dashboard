@@ -62,7 +62,7 @@ function ConseillerDetails() {
     <div className="fr-container conseillerDetails">
       <Spinner loading={loading} />
       <Link
-        to={location.state?.origin}
+        to={location.state?.origin ?? `/${roleActivated}/liste-conseillers`}
         state={{ currentPage }}
         className="fr-btn fr-btn--sm fr-fi-arrow-left-line fr-btn--icon-left fr-btn--tertiary">
         Retour &agrave; la liste

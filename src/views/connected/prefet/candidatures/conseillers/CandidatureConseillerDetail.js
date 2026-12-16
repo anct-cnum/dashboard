@@ -65,7 +65,8 @@ function CandidatureConseillerDetail() {
     <div className="candidatureConseillerDetails">
       <Spinner loading={loading} />
       <Link
-        to={location?.state?.origin} state={{ currentPage, statutDemande: location?.state?.statutDemande ?? 'toutes' }}
+        to={location?.state?.origin ?? `/${roleActivated}/demandes/conseillers`}
+        state={{ currentPage, statutDemande: location?.state?.statutDemande ?? 'toutes' }}
         className="fr-btn fr-btn--sm fr-fi-arrow-left-line fr-btn--icon-left fr-btn--tertiary">
         Retour &agrave; la liste
       </Link>

@@ -70,7 +70,7 @@ function ConventionDetails() {
       }
       <Spinner loading={loading || loadingStructure} />
       <Link
-        to={location?.state?.origin}
+        to={location?.state?.origin ?? `/${roleActivated}/demandes/conventions`}
         state={{ currentPage, typeConvention: location?.state?.typeConvention ?? 'toutes' }}
         className="fr-btn fr-btn--sm fr-fi-arrow-left-line fr-btn--icon-left fr-btn--tertiary">
         Retour &agrave; la liste
