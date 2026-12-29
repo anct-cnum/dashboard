@@ -7,6 +7,7 @@ import { scrollTopWindow } from '../../../../utils/exportsUtils';
 import Spinner from '../../../../components/Spinner';
 import InformationConseiller from '../../../../components/InformationConseiller';
 import StructureContactCards from '../../../../components/cards/StructureContactCards';
+import PopinCreationNouvelleRupture from '../../structure/popins/PopinCreationNouvelleRupture';
 import iconeCoordinateur from '../../../../assets/icons/icone-coordinateur.svg';
 
 function ConseillerDetails() {
@@ -18,6 +19,7 @@ function ConseillerDetails() {
   const structure = useSelector(state => state.structure?.structure);
   const errorStructure = useSelector(state => state.structure?.error);
   const errorConseiller = useSelector(state => state.conseiller?.error);
+  const errorConseillerStatut = useSelector(state => state.conseiller?.errorUpdateStatus);
   const loading = useSelector(state => state.conseiller?.loading);
   const roleActivated = useSelector(state => state.authentication?.roleActivated);
   const successSendMail = useSelector(state => state.conseiller?.successRelanceInvitation);
@@ -29,7 +31,12 @@ function ConseillerDetails() {
   const [misesEnRelationFinalisee, setMisesEnRelationFinalisee] = useState([]);
   const [misesEnRelationNouvelleRupture, setMisesEnRelationNouvelleRupture] = useState(null);
   const [misesEnRelationFinaliseeRupture, setMisesEnRelationFinaliseeRupture] = useState([]);
+  const [openModal, setOpenModal] = useState(false);
 
+  const updateStatut = (statut, motifRupture, dateRupture) => {
+    dispatch(conseillerActions.updateStatus(misesEnRelationFinalisee[0]?._id, statut, motifRupture, dateRupture));
+    scrollTopWindow();
+  };
   const resendInvitationEspaceCoop = conseillerId => {
     dispatch(conseillerActions.resendInvitConseiller(conseillerId));
   };
@@ -51,6 +58,16 @@ function ConseillerDetails() {
       }));
     }
   }, [errorConseiller]);
+
+  useEffect(() => {
+    if (errorConseillerStatut) {
+      dispatch(alerteEtSpinnerActions.getMessageAlerte({
+        type: 'error',
+        message: errorConseillerStatut,
+        status: null, description: null
+      }));
+    }
+  }, [errorConseillerStatut]);
 
   useEffect(() => {
     if (!errorStructure) {
@@ -196,7 +213,15 @@ function ConseillerDetails() {
             }
           </>
           }
+          {misesEnRelationFinalisee?.length > 0 &&
+            <button className="fr-btn fr-btn--secondary fr-ml-md-2w fr-mt-2w fr-mt-md-0" onClick={() => setOpenModal(true)}>
+              Initier une rupture de contrat
+            </button>
+          }
         </div>
+        {openModal &&
+          <PopinCreationNouvelleRupture setOpenModal={setOpenModal} updateStatut={updateStatut} />
+        }
       </div>
       <InformationConseiller
         conseiller={conseiller}
