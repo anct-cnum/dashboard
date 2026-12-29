@@ -34,7 +34,11 @@ function ConseillerDetails() {
   const [openModal, setOpenModal] = useState(false);
 
   const updateStatut = (statut, motifRupture, dateRupture) => {
-    dispatch(conseillerActions.updateStatus(misesEnRelationFinalisee[0]?._id, statut, motifRupture, dateRupture));
+    if (statut === 'nouvelle_rupture') {
+      dispatch(conseillerActions.updateStatus(misesEnRelationFinalisee[0]?._id, statut, motifRupture, dateRupture));
+    } else {
+      dispatch(conseillerActions.updateStatus(misesEnRelationNouvelleRupture?._id, statut));
+    }
     scrollTopWindow();
   };
   const resendInvitationEspaceCoop = conseillerId => {
@@ -216,6 +220,12 @@ function ConseillerDetails() {
           {misesEnRelationFinalisee?.length > 0 &&
             <button className="fr-btn fr-btn--secondary fr-ml-md-2w fr-mt-2w fr-mt-md-0" onClick={() => setOpenModal(true)}>
               Initier une rupture de contrat
+            </button>
+          }
+          {misesEnRelationNouvelleRupture &&
+            <button className="fr-btn fr-icon-error-line fr-btn--icon-left fr-btn--secondary fr-ml-md-2w fr-mt-2w fr-mt-md-0"
+              title="Annuler la rupture de contrat" onClick={() => updateStatut('finalisee')}>
+              Annuler la rupture de contrat
             </button>
           }
         </div>
